@@ -59,6 +59,7 @@ const players = seatDirections.map((direction) => {
         windDisplay: scoreRegion.querySelector(".player-wind"),
         settlementName: document.getElementById(`settlement-name-${direction}`),
         settlementScore: settlementEntry.querySelector(".settlement-score"),
+        settlementDealer: settlementEntry.querySelector(".settlement-dealer"),
         settlementEntry,
         rollButton: document.querySelector(`.outer-button.${direction}`),
         riichiButton: document.querySelector(`.inner-button[data-player="${direction}"]`),
@@ -586,6 +587,7 @@ function openSettlement(type) {
         player.adjustment.value = "0";
         setSettlementDirection(player, false);
         player.settlementScore.textContent = `(${player.score.toLocaleString("ja-JP")})`;
+        player.settlementDealer.hidden = player.rollButton.getAttribute("aria-pressed") !== "true";
         player.riichiIndicator.hidden = player.riichiButton.getAttribute("aria-pressed") !== "true";
     }
     settlementTitle.textContent = `${type === "draw" ? "流局" : "和了"}・点棒精算`;

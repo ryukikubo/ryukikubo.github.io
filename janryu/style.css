@@ -840,6 +840,16 @@ body.seat-dragging {
     flex-shrink: 0;
 }
 
+.settlement-dealer {
+    flex-shrink: 0;
+    padding: 0 3px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: #ff7878;
+    background: #3d1616;
+    font-weight: 700;
+}
+
 .settlement-riichi:not([hidden]) {
     display: inline-grid;
     place-items: center;
