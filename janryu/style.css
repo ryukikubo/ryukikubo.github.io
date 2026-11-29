@@ -209,8 +209,37 @@ body[data-theme="black"] {
     justify-self: start;
 }
 
+.bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.header-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid rgba(233, 202, 103, 0.4);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(16, 37, 30, 0.45);
+    cursor: pointer;
+}
+
+.header-toggle[aria-expanded="true"] .header-close-icon,
+.header-toggle[aria-expanded="false"] .header-open-icon {
+    display: none;
+}
+
+.header-toggle:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
 .round-info-bottom {
-    justify-self: end;
     transform: rotate(180deg);
 }
 

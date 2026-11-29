@@ -17,10 +17,11 @@
     <script src="./round.js" defer></script>
     <script src="./indicator.js" defer></script>
     <script src="./theme.js" defer></script>
+    <script src="./header.js" defer></script>
 </head>
 <body>
     <div class="ios-blur-fix" aria-hidden="true"></div>
-    <header class="app-header">
+    <header id="app-header" class="app-header">
         <h1><button id="theme-toggle" type="button" aria-label="雀龍 -janryu-。背景色：緑。押すと背景色を変更">雀龍 <span>-janryu-</span></button></h1>
         <div class="setup-actions">
             <button id="open-player-settings" class="start-button" type="button">プレイヤー設定</button>
@@ -103,15 +104,25 @@
             <p class="visually-hidden" id="dice-result" aria-live="polite" aria-atomic="true"></p>
         </section>
         </div>
-        <div class="round-info round-info-bottom">
-            <div class="round-display round-display-bottom" role="group" aria-label="下部の局表示">
-                <span class="round-label round-wind">東</span>
-                <span class="round-label round-number">一</span>
-                <button class="round-suffix" type="button" aria-label="局">局</button>
-            </div>
-            <div class="deposit-display" aria-hidden="true">
-                <span class="settlement-riichi"><span></span></span>
-                <span>× <span class="deposit-count">0</span></span>
+        <div class="bottom-row">
+            <button id="header-toggle" class="header-toggle" type="button" aria-controls="app-header" aria-expanded="true" aria-label="ヘッダーを非表示" title="ヘッダーを非表示">
+                <svg class="header-close-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
+                </svg>
+                <svg class="header-open-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <polygon points="21,11 21,3 13,3 16.29,6.29 6.29,16.29 3,13 3,21 11,21 7.71,17.71 17.71,7.71"></polygon>
+                </svg>
+            </button>
+            <div class="round-info round-info-bottom">
+                <div class="round-display round-display-bottom" role="group" aria-label="下部の局表示">
+                    <span class="round-label round-wind">東</span>
+                    <span class="round-label round-number">一</span>
+                    <button class="round-suffix" type="button" aria-label="局">局</button>
+                </div>
+                <div class="deposit-display" aria-hidden="true">
+                    <span class="settlement-riichi"><span></span></span>
+                    <span>× <span class="deposit-count">0</span></span>
+                </div>
             </div>
         </div>
         <p id="riichi-error" class="riichi-error" role="alert"></p>
