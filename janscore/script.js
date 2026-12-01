@@ -594,7 +594,7 @@ function setPointSetting() {
 		$('#bonas-input-error').hide();
 	}
 
-	if (bustBonasPoint < 0 || bustBonasPoint === '') {
+	if (isNaN(bustBonasPoint) || bustBonasPoint < 0) {
 		$('#bust-bonas-input-error').show();
 		validF = false;
 	} else {
@@ -702,7 +702,12 @@ function resultInputCheck() {
 			if(!bustF[3]){
 				bustF[3] = true;
 			}
-		} 
+		} else {
+			$('#bust-p4').hide();
+			if(bustF[3]){
+				bustF[3] = false;
+			}
+		}
 	} else {
 		$('#bust-p4').hide();
 		if(bustF[3]){

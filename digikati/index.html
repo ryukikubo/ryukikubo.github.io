@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <HEAD>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta charset="UTF-8">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <link rel="stylesheet" href="./style.css">
@@ -16,14 +16,14 @@
 <BODY>
     <div class="ios-blur-fix" aria-hidden="true"></div>
     <div class="content_container">
-        <div class="title_box">
+        <button type="button" class="title_box" aria-label="DigiKatiKun-EX - カウンターボタンの配色を切り替え">
             DigiKatiKun-EX
-        </div>
+        </button>
         <div class="game_input_box">
             <table>
                 <tr>
                     <td>
-                        <label class="game_input_label current_choice" id="label_for_game">
+                        <label class="game_input_label current_choice" id="label_for_game" for="game-input-choice">
                             GAME:
                         </label>
                     </td>
@@ -31,12 +31,12 @@
                         <input type="number" class="game_input">
                     </td>
                     <td>
-                        <input type="radio" name="current_input" value="game" checked>
+                        <input type="radio" id="game-input-choice" name="current_input" value="game" checked>
                     </td>
                 </tr>
                 <tr>
                     <td>
-                    <label class="game_input_label" id="label_for_memory">
+                    <label class="game_input_label" id="label_for_memory" for="memory-input-choice">
                             MEMORY:
                         </label>
                     </td>
@@ -44,7 +44,7 @@
                         <input type="number" class="memory_input">
                     </td>
                     <td>
-                        <input type="radio" name="current_input" value="memory">
+                        <input type="radio" id="memory-input-choice" name="current_input" value="memory">
                     </td>
                 </tr>
                 <tr>
@@ -73,27 +73,28 @@
                             回数
                         </th>
                         <th class="prob_header_cell">確率</th>
-                        <th class="remove_header_cell"></th>
                 </tr>
             </table>
         </div>
         <div class="counter_box">
-            <div class="counter">
-                <table class="counter_table">
-                    <tr>
-                        <td class="button_cell">
-                            <input type="button" class="count_button" style="background-color:#ff7f7f;">
-                        </td>
-                        <td class="name_cell">
-                            <input type="text" class="count_name" placeholder="小役名を入力...">
-                        </td>
-                        <td class="count_cell">
-                            <input type="number" class="count_input" value="0">
-                        </td>
-                        <td class="prob_cell"></td>
-                        <td class="remove_cell"><input type="button" class="remove_button"></td>
-                    </tr>
-                </table>
+            <div class="counter" data-color-index="0">
+                <input type="button" class="remove_button" aria-label="このカウンターを削除">
+                <div class="counter_foreground">
+                    <table class="counter_table">
+                        <tr>
+                            <td class="button_cell">
+                                <input type="button" class="count_button" style="background-color:#ff7f7f;">
+                            </td>
+                            <td class="name_cell">
+                                <input type="text" class="count_name" placeholder="小役名を入力...">
+                            </td>
+                            <td class="count_cell">
+                                <input type="number" class="count_input" value="0">
+                            </td>
+                            <td class="prob_cell"></td>
+                        </tr>
+                    </table>
+                </div>
             </div>
         </div>
         <div class="counter_add_box">
@@ -103,21 +104,23 @@
 
     <div class="hidden_elm" style="display:none;">
         <div class="counter counter_copy">
-            <table class="counter_table">
-                <tr>
-                    <td class="button_cell">
-                        <input type="button" class="count_button">
-                    </td>
-                    <td class="name_cell">
-                        <input type="text" class="count_name" placeholder="小役名を入力...">
-                    </td>
-                    <td class="count_cell">
-                        <input type="number" class="count_input" value="0">
-                    </td>
-                    <td class="prob_cell"></td>
-                    <td class="remove_cell"><input type="button" class="remove_button"></td>
-                </tr>
-            </table>
+            <input type="button" class="remove_button" aria-label="このカウンターを削除">
+            <div class="counter_foreground">
+                <table class="counter_table">
+                    <tr>
+                        <td class="button_cell">
+                            <input type="button" class="count_button">
+                        </td>
+                        <td class="name_cell">
+                            <input type="text" class="count_name" placeholder="小役名を入力...">
+                        </td>
+                        <td class="count_cell">
+                            <input type="number" class="count_input" value="0">
+                        </td>
+                        <td class="prob_cell"></td>
+                    </tr>
+                </table>
+            </div>
         </div>
     </div>
 </BODY>
