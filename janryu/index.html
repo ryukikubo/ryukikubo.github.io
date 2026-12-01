@@ -24,9 +24,25 @@
     <header id="app-header" class="app-header">
         <h1><button id="theme-toggle" type="button" aria-label="雀龍 -janryu-。背景色：緑。押すと背景色を変更">雀龍 <span>-janryu-</span></button></h1>
         <div class="setup-actions">
-            <button id="open-player-settings" class="start-button" type="button">プレイヤー設定</button>
-            <button id="open-game-settings" class="start-button" type="button">ゲーム設定</button>
-            <button id="open-sound-settings" class="start-button sound-settings-button" type="button" aria-label="サウンド設定" aria-haspopup="dialog" aria-controls="sound-settings-dialog" title="サウンド設定">
+            <button id="open-player-settings" class="start-button header-icon-button" type="button" aria-label="プレイヤー設定" aria-haspopup="dialog" aria-controls="player-settings-dialog" title="プレイヤー設定">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="9" cy="8" r="3"></circle>
+                    <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4.5 4.5 0 0 1 2.5 4.1v1"></path>
+                </svg>
+            </button>
+            <button id="open-game-settings" class="start-button header-icon-button" type="button" aria-label="ゲーム設定" aria-haspopup="dialog" aria-controls="game-settings-dialog" title="ゲーム設定">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V4a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"></path>
+                </svg>
+            </button>
+            <button id="open-score-history" class="start-button header-icon-button" type="button" aria-label="スコア記録" aria-haspopup="dialog" aria-controls="score-history-dialog" title="スコア記録">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <path d="M4 9h16M9 9v11M15 9v11M4 14h16"></path>
+                </svg>
+            </button>
+            <button id="open-sound-settings" class="start-button header-icon-button" type="button" aria-label="サウンド設定" aria-haspopup="dialog" aria-controls="sound-settings-dialog" title="サウンド設定">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
                     <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path>
@@ -51,6 +67,7 @@
             <div class="settlement-actions">
                 <button id="open-settlement" class="settlement-button" type="button">和了</button>
                 <button id="open-draw-settlement" class="settlement-button" type="button">流局</button>
+                <button id="open-end-game" class="settlement-button" type="button" hidden>終局</button>
             </div>
         </div>
         <div class="game-board">
@@ -58,22 +75,22 @@
         <section class="player-score player-score-north" role="button" tabindex="0" aria-describedby="score-difference-help" aria-label="北側のプレイヤーの所持点数">
             <span class="player-wind" aria-hidden="true"></span>
             <div class="player-name">P1</div>
-            <div class="score-value"><span class="score-number" id="score-north">0</span> <span>点</span></div>
+            <div class="score-value"><span class="score-number" id="score-north">0</span> <span>点</span><span class="player-chip-count" hidden><span class="chip-count-separator" aria-hidden="true">・</span><span class="chip-icon" aria-hidden="true"></span> × <span class="player-chip-number">0</span></span></div>
         </section>
         <section class="player-score player-score-east" role="button" tabindex="0" aria-describedby="score-difference-help" aria-label="東側のプレイヤーの所持点数">
             <span class="player-wind" aria-hidden="true"></span>
             <div class="player-name">P2</div>
-            <div class="score-value"><span class="score-number" id="score-east">0</span> <span>点</span></div>
+            <div class="score-value"><span class="score-number" id="score-east">0</span> <span>点</span><span class="player-chip-count" hidden><span class="chip-count-separator" aria-hidden="true">・</span><span class="chip-icon" aria-hidden="true"></span> × <span class="player-chip-number">0</span></span></div>
         </section>
         <section class="player-score player-score-south" role="button" tabindex="0" aria-describedby="score-difference-help" aria-label="南側のプレイヤーの所持点数">
             <span class="player-wind" aria-hidden="true"></span>
             <div class="player-name">P3</div>
-            <div class="score-value"><span class="score-number" id="score-south">0</span> <span>点</span></div>
+            <div class="score-value"><span class="score-number" id="score-south">0</span> <span>点</span><span class="player-chip-count" hidden><span class="chip-count-separator" aria-hidden="true">・</span><span class="chip-icon" aria-hidden="true"></span> × <span class="player-chip-number">0</span></span></div>
         </section>
         <section class="player-score player-score-west" role="button" tabindex="0" aria-describedby="score-difference-help" aria-label="西側のプレイヤーの所持点数">
             <span class="player-wind" aria-hidden="true"></span>
             <div class="player-name">P4</div>
-            <div class="score-value"><span class="score-number" id="score-west">0</span> <span>点</span></div>
+            <div class="score-value"><span class="score-number" id="score-west">0</span> <span>点</span><span class="player-chip-count" hidden><span class="chip-count-separator" aria-hidden="true">・</span><span class="chip-icon" aria-hidden="true"></span> × <span class="player-chip-number">0</span></span></div>
         </section>
         <section class="table" aria-label="麻雀卓">
             <button class="indicator-button indicator-button-north round-wind" type="button" data-wind="東" aria-label="場風：東。押すと次の場風に変更">東</button>
@@ -127,6 +144,36 @@
         </div>
         <p id="riichi-error" class="riichi-error" role="alert"></p>
     </main>
+    <dialog id="score-history-dialog" class="setup-dialog score-history" aria-labelledby="score-history-title">
+        <h2 id="score-history-title">スコア記録</h2>
+        <section id="score-history-settings" class="score-history-settings" aria-labelledby="score-history-settings-title" hidden>
+            <h3 id="score-history-settings-title">ゲーム設定</h3>
+            <dl>
+                <div><dt>開始点数</dt><dd id="score-history-start-points"></dd></div>
+                <div><dt>返却点数</dt><dd id="score-history-return-points"></dd></div>
+                <div><dt>ウマ</dt><dd id="score-history-uma"></dd></div>
+                <div><dt>トビ賞</dt><dd id="score-history-bust-bonus"></dd></div>
+                <div id="score-history-chip-start-row" hidden><dt>チップ開始枚数</dt><dd id="score-history-chip-start-count"></dd></div>
+                <div id="score-history-chip-unit-row" hidden><dt>チップ単価</dt><dd id="score-history-chip-unit-points"></dd></div>
+            </dl>
+        </section>
+        <p id="score-history-empty">まだスコアの記録はありません。</p>
+        <div id="score-history-table-wrap" class="score-record-table-wrap" hidden>
+            <h3>対局別スコア（千点）</h3>
+            <table class="score-history-table">
+                <thead>
+                    <tr id="score-history-header"><th scope="col">対局</th></tr>
+                </thead>
+                <tbody id="score-history-rows"></tbody>
+                <tfoot>
+                    <tr id="score-history-total-row"><th scope="row">計</th></tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="dialog-actions">
+            <button id="close-score-history" class="cancel-button" type="button">閉じる</button>
+        </div>
+    </dialog>
     <dialog id="sound-settings-dialog" class="setup-dialog" aria-labelledby="sound-settings-title" aria-describedby="sound-settings-description">
         <form id="sound-settings-form">
             <h2 id="sound-settings-title">サウンド設定</h2>
@@ -188,7 +235,7 @@
     <dialog id="game-settings-dialog" class="setup-dialog" aria-labelledby="game-settings-title" aria-describedby="game-settings-description">
         <form id="game-settings-form">
             <h2 id="game-settings-title" tabindex="-1" autofocus>ゲーム設定</h2>
-            <p id="game-settings-description">プレイヤー名を席にドラッグして配置し、配置済みの席をクリックして起家を選択してください。赤枠が起家です。対局形式・開始点数も設定できます。</p>
+            <p id="game-settings-description">プレイヤー名を席にドラッグして配置し、配置済みの席をクリックして起家を選択してください。赤枠が起家です。対局形式・開始点数・チップ使用・スコア記録を設定できます。</p>
             <section class="seat-player-bank" aria-labelledby="seat-player-bank-title">
                 <h3 id="seat-player-bank-title">プレイヤー名</h3>
                 <div id="player-token-list" class="player-token-list"></div>
@@ -228,6 +275,58 @@
                     <input id="start-points" type="number" step="1" required>
                 </label>
             </div>
+            <label class="score-record-toggle" for="use-chips">
+                <input id="use-chips" name="use-chips" type="checkbox">
+                <span>チップを使用する</span>
+            </label>
+            <fieldset id="chip-settings" class="score-recording-settings" aria-describedby="chip-settings-hint" hidden disabled>
+                <legend>チップ設定</legend>
+                <div class="score-inputs score-recording-inputs">
+                    <label for="starting-chip-count">開始枚数（各プレイヤー共通）
+                        <input id="starting-chip-count" name="starting-chip-count" type="number" min="0" step="1" inputmode="numeric">
+                    </label>
+                    <div id="chip-unit-value-row" class="chip-unit-value-settings" hidden>
+                        <label for="chip-unit-points">チップ1枚の単価点数（点）
+                            <input id="chip-unit-points" name="chip-unit-points" type="number" min="1" step="1" inputmode="numeric" aria-describedby="chip-unit-hint" disabled>
+                        </label>
+                        <p id="chip-unit-hint" class="score-recording-hint">1以上の整数を入力してください。</p>
+                    </div>
+                </div>
+                <p id="chip-settings-hint" class="score-recording-hint">開始枚数は0以上の整数を入力してください。</p>
+            </fieldset>
+            <label class="score-record-toggle" for="record-scores">
+                <input id="record-scores" name="record-scores" type="checkbox">
+                <span>スコアを記録する</span>
+            </label>
+            <fieldset id="score-recording-settings" class="score-recording-settings" aria-describedby="score-recording-hint" hidden disabled>
+                <legend>スコア記録設定</legend>
+                <div class="score-inputs score-recording-inputs">
+                    <label for="score-return-points">返却点数（点）
+                        <input id="score-return-points" name="return-points" type="number" step="any" inputmode="numeric">
+                    </label>
+                    <fieldset class="score-uma-settings">
+                        <legend>順位ウマ（千点）</legend>
+                        <div class="score-inputs score-uma-inputs">
+                            <label for="score-uma-1">1位
+                                <input id="score-uma-1" name="uma-1" type="number" step="any" inputmode="numeric">
+                            </label>
+                            <label for="score-uma-2">2位
+                                <input id="score-uma-2" name="uma-2" type="number" step="any" inputmode="numeric">
+                            </label>
+                            <label for="score-uma-3">3位
+                                <input id="score-uma-3" name="uma-3" type="number" step="any" inputmode="numeric">
+                            </label>
+                            <label id="score-uma-fourth-row" for="score-uma-4">4位
+                                <input id="score-uma-4" name="uma-4" type="number" step="any" inputmode="numeric">
+                            </label>
+                        </div>
+                    </fieldset>
+                    <label for="score-bust-bonus">トビ賞（千点）
+                        <input id="score-bust-bonus" name="bust-bonus" type="number" step="any" inputmode="numeric">
+                    </label>
+                </div>
+                <p id="score-recording-hint" class="score-recording-hint">返却点数は開始点数より大きく、順位ウマは合計0、トビ賞は0以上で入力してください。</p>
+            </fieldset>
             <p id="game-settings-error" class="score-error" role="alert"></p>
             <div class="dialog-actions">
                 <button id="cancel-game-settings" class="cancel-button" type="button">キャンセル</button>
@@ -245,32 +344,89 @@
                     <span aria-hidden="true">× <span id="settlement-deposit-count">0</span></span>
                 </p>
             </div>
-            <p id="settlement-description">受取・支払を選び、授受する点数を入力してください。</p>
-            <div class="score-inputs settlement-players">
-                <div class="settlement-entry">
-                    <div class="settlement-heading"><label for="adjust-north" class="settlement-player"><span id="settlement-name-north" class="settlement-name">P1</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-north" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-north"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
-                    <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="北側の入力点数をリセット">↺</button><input id="adjust-north" name="north" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-north"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
-                </div>
-                <div class="settlement-entry">
-                    <div class="settlement-heading"><label for="adjust-east" class="settlement-player"><span id="settlement-name-east" class="settlement-name">P2</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-east" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-east"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
-                    <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="東側の入力点数をリセット">↺</button><input id="adjust-east" name="east" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-east"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
-                </div>
-                <div class="settlement-entry">
-                    <div class="settlement-heading"><label for="adjust-south" class="settlement-player"><span id="settlement-name-south" class="settlement-name">P3</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-south" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-south"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
-                    <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="南側の入力点数をリセット">↺</button><input id="adjust-south" name="south" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-south"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
-                </div>
-                <div class="settlement-entry">
-                    <div class="settlement-heading"><label for="adjust-west" class="settlement-player"><span id="settlement-name-west" class="settlement-name">P4</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-west" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-west"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
-                    <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="西側の入力点数をリセット">↺</button><input id="adjust-west" name="west" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-west"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
-                </div>
+            <div id="settlement-tabs" class="settlement-tabs" role="tablist" aria-label="精算の種類" hidden>
+                <button id="points-settlement-tab" class="settlement-tab" type="button" role="tab" aria-selected="true" aria-controls="points-settlement-panel">点棒</button>
+                <button id="chips-settlement-tab" class="settlement-tab" type="button" role="tab" aria-selected="false" aria-controls="chips-settlement-panel" tabindex="-1">チップ</button>
             </div>
-            <div class="dialog-actions">
+            <section id="points-settlement-panel" class="settlement-panel" role="tabpanel" aria-labelledby="points-settlement-tab">
+                <p id="settlement-description">受取・支払を選び、授受する点数を入力してください。</p>
+                <div class="score-inputs settlement-players">
+                    <div class="settlement-entry">
+                        <div class="settlement-heading"><label for="adjust-north" class="settlement-player"><span id="settlement-name-north" class="settlement-name">P1</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-north" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-north"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="北側の入力点数をリセット">↺</button><input id="adjust-north" name="north" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-north"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
+                    </div>
+                    <div class="settlement-entry">
+                        <div class="settlement-heading"><label for="adjust-east" class="settlement-player"><span id="settlement-name-east" class="settlement-name">P2</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-east" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-east"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="東側の入力点数をリセット">↺</button><input id="adjust-east" name="east" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-east"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
+                    </div>
+                    <div class="settlement-entry">
+                        <div class="settlement-heading"><label for="adjust-south" class="settlement-player"><span id="settlement-name-south" class="settlement-name">P3</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-south" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-south"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="南側の入力点数をリセット">↺</button><input id="adjust-south" name="south" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-south"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
+                    </div>
+                    <div class="settlement-entry">
+                        <div class="settlement-heading"><label for="adjust-west" class="settlement-player"><span id="settlement-name-west" class="settlement-name">P4</span><span class="settlement-score"></span><span class="settlement-dealer" hidden>親</span><span id="settlement-riichi-west" class="settlement-riichi" role="img" aria-label="リーチ中" hidden><span></span></span></label><div class="settlement-direction" role="group" aria-labelledby="settlement-name-west"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="adjustment-reset" aria-label="西側の入力点数をリセット">↺</button><input id="adjust-west" name="west" type="number" min="0" step="1" value="0" required><div class="score-sticks" role="group" aria-labelledby="settlement-name-west"><button type="button" class="score-stick stick-5000" data-points="5000" aria-label="5000点を加算"></button><button type="button" class="score-stick stick-1000" data-points="1000" aria-label="1000点を加算"></button><button type="button" class="score-stick stick-100" data-points="100" aria-label="100点を加算"></button></div></div>
+                    </div>
+                </div>
                 <div class="settlement-balance-status">
                     <span class="settlement-balance-label">入力誤差：</span>
                     <output id="settlement-balance" class="settlement-balance" data-balanced="true" aria-live="polite" aria-atomic="true">OK</output>
                 </div>
+            </section>
+            <section id="chips-settlement-panel" class="settlement-panel" role="tabpanel" aria-labelledby="chips-settlement-tab" hidden>
+                <p id="chip-settlement-description">チップの受取・支払枚数を入力してください。</p>
+                <div class="score-inputs settlement-players">
+                    <div class="settlement-entry chip-settlement-entry">
+                        <div class="settlement-heading"><label for="chip-adjust-north" class="settlement-player"><span id="chip-settlement-name-north" class="settlement-name">P1</span><span class="settlement-chip-count"></span></label><div class="settlement-direction chip-settlement-direction" role="group" aria-labelledby="chip-settlement-name-north"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="chip-adjustment-reset" aria-label="北側の入力チップ枚数をリセット">↺</button><input id="chip-adjust-north" name="chip-north" type="number" min="0" step="1" value="0" required aria-label="北側のチップ枚数"></div>
+                    </div>
+                    <div class="settlement-entry chip-settlement-entry">
+                        <div class="settlement-heading"><label for="chip-adjust-east" class="settlement-player"><span id="chip-settlement-name-east" class="settlement-name">P2</span><span class="settlement-chip-count"></span></label><div class="settlement-direction chip-settlement-direction" role="group" aria-labelledby="chip-settlement-name-east"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="chip-adjustment-reset" aria-label="東側の入力チップ枚数をリセット">↺</button><input id="chip-adjust-east" name="chip-east" type="number" min="0" step="1" value="0" required aria-label="東側のチップ枚数"></div>
+                    </div>
+                    <div class="settlement-entry chip-settlement-entry">
+                        <div class="settlement-heading"><label for="chip-adjust-south" class="settlement-player"><span id="chip-settlement-name-south" class="settlement-name">P3</span><span class="settlement-chip-count"></span></label><div class="settlement-direction chip-settlement-direction" role="group" aria-labelledby="chip-settlement-name-south"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="chip-adjustment-reset" aria-label="南側の入力チップ枚数をリセット">↺</button><input id="chip-adjust-south" name="chip-south" type="number" min="0" step="1" value="0" required aria-label="南側のチップ枚数"></div>
+                    </div>
+                    <div class="settlement-entry chip-settlement-entry">
+                        <div class="settlement-heading"><label for="chip-adjust-west" class="settlement-player"><span id="chip-settlement-name-west" class="settlement-name">P4</span><span class="settlement-chip-count"></span></label><div class="settlement-direction chip-settlement-direction" role="group" aria-labelledby="chip-settlement-name-west"><button type="button" class="direction-receive" aria-pressed="true">受取</button><button type="button" class="direction-pay" aria-pressed="false">支払</button></div></div>
+                        <div class="settlement-controls"><button type="button" class="chip-adjustment-reset" aria-label="西側の入力チップ枚数をリセット">↺</button><input id="chip-adjust-west" name="chip-west" type="number" min="0" step="1" value="0" required aria-label="西側のチップ枚数"></div>
+                    </div>
+                </div>
+                <div class="settlement-balance-status">
+                    <span class="settlement-balance-label">入力誤差：</span>
+                    <output id="chip-settlement-balance" class="settlement-balance" data-balanced="true" aria-live="polite" aria-atomic="true">OK</output>
+                </div>
+            </section>
+            <div class="dialog-actions">
                 <button id="cancel-settlement" class="cancel-button" type="button">キャンセル</button>
                 <button id="confirm-settlement" class="confirm-button" type="submit" disabled>OK</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="end-game-dialog" class="setup-dialog" aria-labelledby="end-game-title" aria-describedby="end-game-description">
+        <form id="end-game-form" novalidate>
+            <h2 id="end-game-title">終局・スコア確認</h2>
+            <p id="end-game-description">現在の持ち点からスコアを計算します。トビ賞がある場合は受取先を選択してください。</p>
+            <p id="end-game-deposit-note" class="end-game-deposit-note" hidden></p>
+            <div id="end-game-bust-options" class="score-inputs end-game-bust-options"></div>
+            <div class="end-game-result-table-wrap">
+                <table class="end-game-result-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">順位</th>
+                            <th scope="col">プレイヤー</th>
+                            <th scope="col">持ち点</th>
+                            <th scope="col">スコア（千点）</th>
+                        </tr>
+                    </thead>
+                    <tbody id="end-game-result-body"></tbody>
+                </table>
+            </div>
+            <p id="end-game-error" class="score-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button id="cancel-end-game" class="cancel-button" type="button">戻る</button>
+                <button id="confirm-end-game" class="confirm-button" type="submit">OK</button>
             </div>
         </form>
     </dialog>
