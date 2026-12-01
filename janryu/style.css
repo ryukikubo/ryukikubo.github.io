@@ -860,6 +860,31 @@ body.seat-dragging {
     outline-offset: 2px;
 }
 
+.chip-adjust-buttons {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.chip-adjust-button {
+    min-width: 40px;
+    height: 30px;
+    padding: 0 5px;
+    border: 1px solid #9f8952;
+    border-radius: 6px;
+    color: #202014;
+    background: linear-gradient(#e9ca67, #d5bd71);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.chip-adjust-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
 .score-sticks {
     display: flex;
     gap: 4px;

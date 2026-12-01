@@ -123,6 +123,7 @@ const players = seatDirections.map((direction) => {
         chipSettlementCount: document.getElementById(`chip-adjust-${direction}`).closest(".chip-settlement-entry").querySelector(".settlement-chip-count"),
         chipAdjustment: document.getElementById(`chip-adjust-${direction}`),
         chipAdjustmentReset: document.getElementById(`chip-adjust-${direction}`).closest(".chip-settlement-entry").querySelector(".chip-adjustment-reset"),
+        chipAdjustmentButtons: document.getElementById(`chip-adjust-${direction}`).closest(".chip-settlement-entry").querySelectorAll(".chip-adjust-button"),
         chipDirectionButtons: document.getElementById(`chip-adjust-${direction}`).closest(".chip-settlement-entry").querySelectorAll(".chip-settlement-direction button"),
         riichiIndicator: document.getElementById(`settlement-riichi-${direction}`),
         display: document.getElementById(`score-${direction}`),
@@ -1207,6 +1208,18 @@ for (const player of players) {
         player.chipAdjustment.value = "0";
         updateSettlementBalance();
     });
+    for (const button of player.chipAdjustmentButtons) {
+        button.addEventListener("click", () => {
+            const amount = player.chipAdjustment.valueAsNumber;
+            const total = amount + Number(button.dataset.chips);
+            if (!Number.isSafeInteger(amount) || amount < 0 || !Number.isSafeInteger(total)) {
+                console.error("チップ枚数は安全に扱える範囲の0以上の整数で入力してください。");
+                return;
+            }
+            player.chipAdjustment.value = String(total);
+            updateSettlementBalance();
+        });
+    }
     for (const button of player.scoreStickButtons) {
         button.addEventListener("click", () => {
             const amount = player.adjustment.valueAsNumber;
