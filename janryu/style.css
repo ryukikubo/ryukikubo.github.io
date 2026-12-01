@@ -46,6 +46,10 @@ body[data-theme="black"] {
     --page-background: #17191c;
 }
 
+body:has(#header-toggle[aria-expanded="false"]) .ios-blur-fix {
+    background-color: var(--page-background);
+}
+
 .app-header {
     display: flex;
     flex-wrap: wrap;
