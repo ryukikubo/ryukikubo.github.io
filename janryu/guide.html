@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#263a35">
+    <title>使い方 | 雀龍 -janryu-</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: #fff;
+            background: #263a35;
+            font-family: system-ui, sans-serif;
+            line-height: 1.75;
+        }
+        header {
+            padding: 18px 20px;
+            background: #10251e;
+            border-bottom: 1px solid #53675b;
+        }
+        header div, main {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        header p {
+            margin: 0;
+            color: #f7e8b3;
+            font-family: "HGP行書体", "HG行書体", "Yuji Boku", "Yu Mincho", serif;
+        }
+        h1 { margin: 0; font-size: 1.6rem; }
+        main { padding: 20px 16px 40px; }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0 24px;
+        }
+        nav a {
+            padding: 5px 12px;
+            border: 1px solid #8a9e90;
+            border-radius: 999px;
+            text-decoration: none;
+        }
+        section {
+            margin-top: 20px;
+            padding: 0 20px;
+            overflow: hidden;
+            border: 1px solid #82988a;
+            border-radius: 12px;
+            background: #304b3e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 0 -20px;
+            padding: 14px 20px;
+            color: #f7e8b3;
+            background: #173027;
+            cursor: pointer;
+            list-style: none;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: "＋"; flex: 0 0 auto; }
+        details[open] { padding-bottom: 16px; }
+        details[open] summary { margin-bottom: 14px; border-bottom: 1px solid #657c6e; }
+        details[open] summary::after { content: "−"; }
+        summary:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+        .chapter-number {
+            display: grid;
+            place-items: center;
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #202014;
+            background: #e9ca67;
+            font-size: 0.9rem;
+        }
+        h3 { margin: 14px 0 4px; font-size: 1rem; }
+        p { margin: 8px 0 ;font-size:0.75rem; color:#bcbcbc;}
+        ol, ul { margin: 8px 0; padding-left: 1.5em; }
+        li + li { margin-top: 5px; }
+        a { color: #f7e8b3; }
+        a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .notice { padding: 10px 14px; border-left: 4px solid #e9ca67; background: #10251e; }
+        figure {
+            margin: 20px 0;
+            padding: 14px;
+            border: 1px solid #82988a;
+            border-radius: 8px;
+            background: #1b342a;
+        }
+        .figure-image {
+            position: relative;
+            display: block;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .figure-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        .figure-marker {
+            position: absolute;
+            display: grid;
+            place-items: center;
+            width: 25px;
+            height: 25px;
+            transform: translate(-50%, -50%);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            color: #fff;
+            background: #a12828;
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 1px 4px #000;
+        }
+        figcaption { margin-top: 10px; font-size: 0.95rem; }
+        figcaption strong { color: #f7e8b3; }
+        figcaption ol { margin-bottom: 0; }
+        @media (max-width: 480px) {
+            section { padding: 0 12px; }
+            summary { margin: 0 -12px; padding: 14px 12px; }
+            details[open] { padding-bottom: 12px; }
+            figure { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <p>雀龍 -janryu-</p>
+            <h1>使い方</h1>
+        </div>
+    </header>
+    <main>
+        <p>雀龍は、手積み麻雀の効率化を目的とした<br>Webアプリケーションです。</p>
+        <p>以下の機能をこのアプリのみで行うことが可能です。</p>
+        <p>・点棒やチップの授受<br>・局の進行<br>・スコア記録</p>
+        <p>麻雀牌と当アプリケーションのみで手積み麻雀でも<br>自動卓のような効率化を行うことが出来ます。</p>
+        <p>図の画像を押すと、別のタブで拡大して確認できます。</p>
+        <nav aria-label="目次">
+            <a href="#setup">対局の準備</a>
+            <a href="#play">対局中の操作</a>
+            <a href="#settlement">点棒・チップの精算</a>
+            <a href="#results">終局とスコア記録</a>
+        </nav>
+        <section id="setup">
+            <details open>
+            <summary><h2><span class="chapter-number">1</span>対局の準備</h2></summary>
+            <ol>
+                <li>ヘッダーの「プレイヤー設定」で3人または4人を選び、名前を入力して保存します。</li>
+                <li>歯車の「ゲーム設定」を開き、プレイヤー名を席へドラッグするか、名前を選んでから席を押して配置します。配置済みの席を押すと起家を選べます（赤枠が起家）。</li>
+                <li>東風戦・半荘戦と開始点数を設定します。必要に応じて「チップを使用する」を選び、共通の開始枚数を入力します。</li>
+                <li>スコアを残す場合は「スコアを記録する」を選び、返却点数、順位ウマ、トビ賞を入力します。チップ使用時は1枚の単価点数も設定します。</li>
+                <li>「ゲーム開始」を押すと、設定した点数とチップ枚数で対局が始まります。</li>
+            </ol>
+            <p>返却点数は開始点数より大きく、順位ウマの合計は0、トビ賞は0以上にしてください。ゲーム開始時には現在の持ち点や局の状態が初期化されます。</p>
+            <figure>
+                <a class="figure-image" href="./guide-images/setup.png" target="_blank" rel="noopener" aria-label="ゲーム設定の画像を拡大（新しいタブで開く）">
+                    <img src="./guide-images/setup.png" alt="ゲーム設定の例。4人を席に配置し、チップとスコア記録を有効にした画面" loading="lazy">
+                    <span class="figure-marker" style="left: 3%; top: 14%;" aria-hidden="true">1</span>
+                    <span class="figure-marker" style="left: 35%; top: 23%;" aria-hidden="true">2</span>
+                    <span class="figure-marker" style="left: 3%; top: 54%;" aria-hidden="true">3</span>
+                    <span class="figure-marker" style="left: 3%; top: 70%;" aria-hidden="true">4</span>
+                </a>
+                <figcaption>
+                    <strong>ゲーム設定の例</strong>
+                    <ol>
+                        <li>プレイヤーを選択し、席に配置します。</li>
+                        <li>赤枠の席が起家です。席を押して変更できます。</li>
+                        <li>チップの使用・開始枚数・単価を設定します。</li>
+                        <li>スコア記録の有無と返却点数・ウマ・トビ賞を設定します。</li>
+                    </ol>
+                </figcaption>
+            </figure>
+            </details>
+        </section>
+        <section id="play">
+            <details open>
+            <summary><h2><span class="chapter-number">2</span>対局中の操作</h2></summary>
+            <ul>
+                <li>卓の外側のボタンで、その席を親としてサイコロを振ります。親の変更に合わせて局番号と自風が更新されます。</li>
+                <li>卓の内側のリーチボタンを押すと、持ち点から1,000点を供託します。もう一度押すと取り消せます。</li>
+                <li>卓の場風ボタンで東・南を切り替え、本場ボタンで本場を進められます。局表示の「局」を押すとサイコロの見た目が変わります。</li>
+                <li>プレイヤーの点数表示を長押しするか、フォーカスしてスペースキーを押し続けると、ほかのプレイヤーとの点差を表示します。</li>
+                <li>タイトルを押すと背景色を変更できます。画面下のボタンでヘッダーを表示・非表示にできます。進行ボイスの有無とキャラクターは「サウンド設定」で変更できます。</li>
+            </ul>
+            <figure>
+                <a class="figure-image" href="./guide-images/board.png" target="_blank" rel="noopener" aria-label="卓の操作例の画像を拡大（新しいタブで開く）">
+                    <img src="./guide-images/board.png" alt="4人の点数とチップ枚数、中央の卓を表示した対局画面" loading="lazy">
+                    <span class="figure-marker" style="left: 50%; top: 18%;" aria-hidden="true">1</span>
+                    <span class="figure-marker" style="left: 50%; top: 28%;" aria-hidden="true">2</span>
+                    <span class="figure-marker" style="left: 9%; top: 23%;" aria-hidden="true">3</span>
+                    <span class="figure-marker" style="left: 91%; top: 78%;" aria-hidden="true">4</span>
+                    <span class="figure-marker" style="left: 67%; top: 94%;" aria-hidden="true">5</span>
+                </a>
+                <figcaption>
+                    <strong>卓の操作例</strong>
+                    <ol>
+                        <li>外側のボタンを押して親を選び、サイコロを振ります。</li>
+                        <li>内側のボタンを押すとリーチが可能です。<br>リーチした状態でもう一度押すと解除されます。</li>
+                        <li>場風を切り替えます。</li>
+                        <li>本場を進めます。(※最大8本場)</li>
+                        <li>点数表示の長押しで点差を確認できます。</li>
+                    </ol>
+                </figcaption>
+            </figure>
+            </details>
+        </section>
+        <section id="settlement">
+            <details open>
+            <summary><h2><span class="chapter-number">3</span>点棒・チップの精算</h2></summary>
+            <ol>
+                <li>和了または流局時に、画面の「和了」または「流局」を押します。</li>
+                <li>各プレイヤーの「受取」または「支払」を選び、点数を入力します。点棒ボタンで加算、↺で入力をリセットできます。</li>
+                <li>チップ使用時は「チップ」タブでも受取・支払の枚数を入力します。「+１」「+５」ボタンでも加算できます。</li>
+                <li>入力誤差が「OK」になったら「OK」を押して確定します。チップ使用時は点棒・チップの両方の収支が合う必要があります。</li>
+            </ol>
+            <p>和了時は供託分も受取点数に含めて入力します。流局時は供託が残ります。</p>
+            <figure>
+                <a class="figure-image" href="./guide-images/settlement-points.png" target="_blank" rel="noopener" aria-label="点棒精算の画像を拡大（新しいタブで開く）">
+                    <img src="./guide-images/settlement-points.png" alt="点棒の精算例。P1とP2が受け取り、P3とP4が支払い、入力誤差がOKになっている画面" loading="lazy">
+                    <span class="figure-marker" style="left: 65%; top: 32%;" aria-hidden="true">1</span>
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 39%;" aria-hidden="true">2</span>
+                    <span class="figure-marker" style="left: 40%; top: 85%;" aria-hidden="true">3</span>
+                </a>
+                <figcaption>
+                    <strong>点棒精算の例</strong>
+                    <ol>
+                        <li>プレイヤーごとに受取・支払を選びます。</li>
+                        <li>点数を入力するか、点棒ボタンで加算します。</li>
+                        <li>入力誤差が「OK」になったことを確認します。</li>
+                    </ol>
+                </figcaption>
+            </figure>
+            <figure>
+                <a class="figure-image" href="./guide-images/settlement-chips.png" target="_blank" rel="noopener" aria-label="チップ精算の画像を拡大（新しいタブで開く）">
+                    <img src="./guide-images/settlement-chips.png" alt="チップの精算例。P1が2枚を受け取り、P2が2枚を支払う画面" loading="lazy">
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 20%;" aria-hidden="true">1</span>
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 39%;" aria-hidden="true">2</span>
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 93%;" aria-hidden="true">3</span>
+                </a>
+                <figcaption>
+                    <strong>チップ精算の例</strong>
+                    <ol>
+                        <li>チップタブに切り替えます。</li>
+                        <li>枚数を入力するか、「+１」「+５」で加算します。</li>
+                        <li>点棒とチップの収支が合ったら「OK」で確定します。</li>
+                    </ol>
+                </figcaption>
+            </figure>
+            </details>
+        </section>
+        <section id="results">
+            <details open>
+            <summary><h2><span class="chapter-number">4</span>終局とスコア記録</h2></summary>
+            <ol>
+                <li>スコア記録を有効にした対局で「終局」を押し、持ち点・スコアと、チップ使用時は所持枚数を確認します。トビ賞が発生した場合は受取先を選びます。</li>
+                <li>「OK」で記録し、ヘッダーの「スコア記録」で対局別の結果と合計を確認します。次の対局は「ゲーム設定」から開始します。</li>
+            </ol>
+            <figure>
+                <a class="figure-image" href="./guide-images/end-game.png" target="_blank" rel="noopener" aria-label="終局確認の画像を拡大（新しいタブで開く）">
+                    <img src="./guide-images/end-game.png" alt="終局確認の例。順位、持ち点、チップ所持枚数、スコアを表示した画面" loading="lazy">
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 36%;" aria-hidden="true">1</span>
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 88%;" aria-hidden="true">2</span>
+                </a>
+                <figcaption>
+                    <strong>終局確認の例</strong>
+                    <ol>
+                        <li>順位・持ち点・チップの最終所持枚数・スコアを確認します。</li>
+                        <li>「OK」でスコアを記録します。</li>
+                    </ol>
+                </figcaption>
+            </figure>
+            <figure>
+                <a class="figure-image" href="./guide-images/history.png" target="_blank" rel="noopener" aria-label="スコア記録の画像を拡大（新しいタブで開く）">
+                    <img src="./guide-images/history.png" alt="スコア記録の例。ゲーム設定と、対局別の点棒スコア・チップ枚数・合計を表示した画面" loading="lazy">
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 59%;" aria-hidden="true">1</span>
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 70%;" aria-hidden="true">2</span>
+                    <span class="figure-marker" style="left: calc(100% + 4px); top: 82%;" aria-hidden="true">3</span>
+                </a>
+                <figcaption>
+                    <strong>スコア記録の例</strong>
+                    <ol>
+                        <li>名前の横に各順位の回数を表示します。</li>
+                        <li>対局ごとに点棒スコアとチップの最終所持枚数を表示します。</li>
+                        <li>「計」では点棒とチップのスコア合計を別々に表示します。</li>
+                    </ol>
+                </figcaption>
+            </figure>
+            <h3>スコアの見方</h3>
+            <ul>
+                <li>点棒スコアは（持ち点 − 返却点数）を千点単位にし、順位ウマとトビ賞を反映します。オカ（返却点数と開始点数の差 × 人数）はトップに加算します。残った供託もトップの持ち点に加算します。</li>
+                <li>チップの対局別表示は終局時の所持枚数です。合計欄の「C」は各対局の差枚数 × 単価を千点単位に換算したスコアの合計で、点棒とは別に表示されます。</li>
+                <li>名前の横の括弧は、1位から順に各順位になった回数です。3人打ちのみの記録では3つ表示されます。</li>
+            </ul>
+            </details>
+        </section>
+        <p><a href="./index.html">このタブで新しい対局画面を開く</a><br>（元の対局には元のタブから戻れます）</p>
+    </main>
+    <script>
+        document.querySelectorAll("section details").forEach(details => {
+            let wasOpen = details.open;
+            let animations = [];
+            details.addEventListener("toggle", () => {
+                const opening = details.open && !wasOpen;
+                wasOpen = details.open;
+                animations.forEach(animation => animation.cancel());
+                animations = [];
+                if (!opening || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                animations = Array.from(details.children)
+                    .filter(child => child.tagName !== "SUMMARY")
+                    .map(child => child.animate(
+                        [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "translateY(0)" }],
+                        { duration: 200, easing: "ease-out" }
+                    ));
+            });
+        });
+
+        function openChapter(hash) {
+            const section = document.getElementById(hash.slice(1));
+            const details = section && section.querySelector("details");
+            if (details) details.open = true;
+        }
+
+        document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+            link.addEventListener("click", () => openChapter(link.hash));
+        });
+        window.addEventListener("hashchange", () => openChapter(location.hash));
+        openChapter(location.hash);
+    </script>
+</body>
+</html>

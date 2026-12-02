@@ -48,6 +48,7 @@ const endGameDialog = document.getElementById("end-game-dialog");
 const endGameForm = document.getElementById("end-game-form");
 const endGameDepositNote = document.getElementById("end-game-deposit-note");
 const endGameBustOptions = document.getElementById("end-game-bust-options");
+const endGameChipHeader = document.getElementById("end-game-chip-header");
 const endGameResultBody = document.getElementById("end-game-result-body");
 const endGameError = document.getElementById("end-game-error");
 const cancelEndGame = document.getElementById("cancel-end-game");
@@ -474,6 +475,7 @@ function renderEndGamePreview() {
     const recipients = getBustRecipients();
     const summary = calculateRecordedScores(recipients);
     endGameResultBody.replaceChildren();
+    endGameChipHeader.hidden = !chipUsageEnabled;
     if (!summary) {
         endGameError.textContent = "スコアを計算できません。ゲーム設定と持ち点を確認してください。";
         confirmEndGame.disabled = true;
@@ -490,9 +492,15 @@ function renderEndGamePreview() {
         pointCell.textContent = pointAdjustment === 0
             ? `${player.score.toLocaleString("ja-JP")}点`
             : `${player.score.toLocaleString("ja-JP")}点 + ${pointAdjustment.toLocaleString("ja-JP")}点`;
+        row.append(rankCell, nameCell, pointCell);
+        if (chipUsageEnabled) {
+            const chipCell = document.createElement("td");
+            chipCell.textContent = `${player.chipCount.toLocaleString("ja-JP")}枚`;
+            row.append(chipCell);
+        }
         const scoreCell = document.createElement("td");
         scoreCell.textContent = formatRecordedScore(summary.scores.get(player));
-        row.append(rankCell, nameCell, pointCell, scoreCell);
+        row.append(scoreCell);
         endGameResultBody.append(row);
     }
     const missingRecipient = summary.bustingPlayers.some((player) => !recipients.has(player.direction));

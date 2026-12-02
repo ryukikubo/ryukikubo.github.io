@@ -48,6 +48,12 @@
                     <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path>
                 </svg>
             </button>
+            <a class="start-button header-icon-button" href="./guide.html" target="_blank" rel="noopener" aria-label="使い方（新しいタブで開く）" title="使い方（新しいタブで開く）">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.8 1.4-1.8 2.8M12 17h.01"></path>
+                </svg>
+            </a>
         </div>
     </header>
     <main class="app">
@@ -407,7 +413,7 @@
     <dialog id="end-game-dialog" class="setup-dialog" aria-labelledby="end-game-title" aria-describedby="end-game-description">
         <form id="end-game-form" novalidate>
             <h2 id="end-game-title">終局・スコア確認</h2>
-            <p id="end-game-description">現在の持ち点からスコアを計算します。トビ賞がある場合は受取先を選択してください。</p>
+            <p id="end-game-description">現在の持ち点からスコアを登録します。トビ賞がある場合は受取先を選択してください。</p>
             <p id="end-game-deposit-note" class="end-game-deposit-note" hidden></p>
             <div id="end-game-bust-options" class="score-inputs end-game-bust-options"></div>
             <div class="end-game-result-table-wrap">
@@ -417,7 +423,8 @@
                             <th scope="col">順位</th>
                             <th scope="col">プレイヤー</th>
                             <th scope="col">持ち点</th>
-                            <th scope="col">スコア（千点）</th>
+                            <th scope="col" id="end-game-chip-header" hidden>チップ</th>
+                            <th scope="col">スコア</th>
                         </tr>
                     </thead>
                     <tbody id="end-game-result-body"></tbody>
