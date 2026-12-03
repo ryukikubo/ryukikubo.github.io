@@ -338,7 +338,18 @@
                 <button id="cancel-game-settings" class="cancel-button" type="button">キャンセル</button>
                 <button class="confirm-button" type="submit">ゲーム開始</button>
             </div>
+            <div class="game-reset-actions">
+                <button id="open-game-reset" class="cancel-button game-reset-button" type="button" aria-haspopup="dialog" aria-controls="game-reset-dialog">ゲームリセット</button>
+            </div>
         </form>
+    </dialog>
+    <dialog id="game-reset-dialog" class="setup-dialog" aria-labelledby="game-reset-title" aria-describedby="game-reset-description">
+        <h2 id="game-reset-title">ゲームリセット</h2>
+        <p id="game-reset-description">プレイヤー設定、席、対局設定、対局中の状態、スコア記録などをすべて削除し、初期状態に戻します。この操作は取り消せません。</p>
+        <div class="dialog-actions">
+            <button id="cancel-game-reset" class="cancel-button" type="button" autofocus>キャンセル</button>
+            <button id="confirm-game-reset" class="confirm-button" type="button">OK</button>
+        </div>
     </dialog>
     <dialog id="settlement-dialog" aria-labelledby="settlement-title" aria-describedby="settlement-round settlement-deposit settlement-description">
         <form id="settlement-form" novalidate>

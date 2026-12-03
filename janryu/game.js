@@ -23,6 +23,7 @@ const scoreUmaInputs = [1, 2, 3, 4].map((rank) => document.getElementById(`score
 const scoreBustBonusInput = document.getElementById("score-bust-bonus");
 const gameSettingsError = document.getElementById("game-settings-error");
 const cancelGameSettings = document.getElementById("cancel-game-settings");
+const gameResetDialog = document.getElementById("game-reset-dialog");
 const gameLengthDisplay = document.getElementById("game-length-display");
 const seatLabels = { north: "北", east: "東", south: "南", west: "西" };
 const settlementButton = document.getElementById("open-settlement");
@@ -854,6 +855,13 @@ gameSettingsButton.addEventListener("click", () => {
 });
 
 cancelGameSettings.addEventListener("click", () => gameSettingsDialog.close());
+
+document.getElementById("open-game-reset").addEventListener("click", () => gameResetDialog.showModal());
+document.getElementById("cancel-game-reset").addEventListener("click", () => gameResetDialog.close());
+document.getElementById("confirm-game-reset").addEventListener("click", () => {
+    document.querySelectorAll("form").forEach((form) => form.reset());
+    window.location.reload();
+});
 
 gameSettingsForm.addEventListener("submit", (event) => {
     event.preventDefault();
