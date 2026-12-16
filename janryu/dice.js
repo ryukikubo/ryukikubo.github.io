@@ -12,12 +12,44 @@ const pipPositions = [
 const rollButtons = document.querySelectorAll(".outer-button");
 const dice = document.querySelectorAll(".die");
 const result = document.getElementById("dice-result");
+const diceBitOneButton = document.getElementById("dice-bit-one");
+const diceBitZeroButton = document.getElementById("dice-bit-zero");
+const forcedDiceStatus = document.getElementById("forced-dice-status");
 const table = document.querySelector(".table");
 const diceStyles = ["classic", "red", "black", "jade", "sakura"];
 const diceOrbitDuration = 650;
 let rollGeneration = 0;
 let rollFrame = null;
 let diceStyleIndex = 0;
+let diceBits = "";
+
+function appendDiceBit(bit) {
+    if (diceBits.length === 4) {
+        forcedDiceStatus.textContent = "4桁まで入力できます。";
+        return;
+    }
+    diceBits += bit;
+    const total = parseInt(diceBits, 2);
+    forcedDiceStatus.textContent = diceBits.length === 4
+        ? total >= 2 && total <= 12
+            ? `入力 ${diceBits}。次のサイコロの合計は${total}です。`
+            : `入力 ${diceBits} は無効です。通常の抽選になります。`
+        : `入力 ${diceBits}。4桁入力してください。`;
+}
+
+diceBitOneButton.addEventListener("click", () => appendDiceBit("1"));
+diceBitZeroButton.addEventListener("click", () => appendDiceBit("0"));
+
+function takeForcedDiceValues() {
+    const total = diceBits.length === 4 ? parseInt(diceBits, 2) : 0;
+    diceBits = "";
+    forcedDiceStatus.textContent = "";
+    if (total < 2 || total > 12) return null;
+    const min = Math.max(1, total - 6);
+    const max = Math.min(6, total - 1);
+    const first = min + Math.floor(Math.random() * (max - min + 1));
+    return [first, total - first];
+}
 
 for (const label of document.querySelectorAll(".round-suffix")) {
     label.addEventListener("click", () => {
@@ -46,14 +78,14 @@ function cancelDiceRoll() {
     }
 }
 
-function finishDiceRoll(generation, facesAlreadyRolled = false) {
+function finishDiceRoll(generation, facesAlreadyRolled = false, forcedValues = null) {
     if (generation !== rollGeneration) {
         return;
     }
     cancelDiceRoll();
-    const values = Array.from(dice, (die) => {
-        const value = facesAlreadyRolled ? Number(die.dataset.value) : Math.floor(Math.random() * 6) + 1;
-        if (!facesAlreadyRolled) {
+    const values = Array.from(dice, (die, index) => {
+        const value = forcedValues !== null ? forcedValues[index] : facesAlreadyRolled ? Number(die.dataset.value) : Math.floor(Math.random() * 6) + 1;
+        if (!facesAlreadyRolled || (forcedValues !== null && Number(die.dataset.value) !== value)) {
             showDie(die, value);
         }
         return value;
@@ -61,7 +93,7 @@ function finishDiceRoll(generation, facesAlreadyRolled = false) {
     result.textContent = `サイコロの出目は${values[0]}と${values[1]}です。`;
 }
 
-function animateDiceFaces(animation, generation) {
+function animateDiceFaces(animation, generation, forcedValues) {
     for (const die of dice) {
         showDie(die, Math.floor(Math.random() * 6) + 1);
     }
@@ -72,6 +104,9 @@ function animateDiceFaces(animation, generation) {
         }
         const time = animation.currentTime || 0;
         if (time >= diceOrbitDuration) {
+            if (forcedValues !== null) {
+                dice.forEach((die, index) => showDie(die, forcedValues[index]));
+            }
             rollFrame = null;
             return;
         }
@@ -88,13 +123,15 @@ function animateDiceFaces(animation, generation) {
     }
     rollFrame = requestAnimationFrame(updateFaces);
     animation.finished.then(
-        () => finishDiceRoll(generation, true),
-        () => finishDiceRoll(generation, true)
+        () => finishDiceRoll(generation, true, forcedValues),
+        () => finishDiceRoll(generation, true, forcedValues)
     );
 }
 
 function resetDice() {
     cancelDiceRoll();
+    diceBits = "";
+    forcedDiceStatus.textContent = "";
     for (const button of rollButtons) {
         button.setAttribute("aria-pressed", "false");
         button.classList.remove("press-animation");
@@ -109,6 +146,7 @@ function resetDice() {
 for (const button of rollButtons) {
     button.addEventListener("click", () => {
         cancelDiceRoll();
+        const forcedValues = takeForcedDiceValues();
         const previousButton = Array.from(rollButtons).find((rollButton) =>
             rollButton.getAttribute("aria-pressed") === "true"
         );
@@ -146,9 +184,9 @@ for (const button of rollButtons) {
         const animation = dice[0].getAnimations().find((item) => item.animationName === "dice-roll");
         if (animation) {
             result.textContent = "サイコロを振っています。";
-            animateDiceFaces(animation, generation);
+            animateDiceFaces(animation, generation, forcedValues);
         } else {
-            finishDiceRoll(generation);
+            finishDiceRoll(generation, false, forcedValues);
         }
     });
 }

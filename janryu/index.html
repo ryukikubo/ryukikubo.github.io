@@ -138,10 +138,11 @@
             </button>
             <div class="round-info round-info-bottom">
                 <div class="round-display round-display-bottom" role="group" aria-label="下部の局表示">
-                    <span class="round-label round-wind">東</span>
-                    <span class="round-label round-number">一</span>
+                    <button id="dice-bit-one" class="round-label dice-result-button" type="button" aria-label="サイコロの出目に1を入力" aria-describedby="forced-dice-status"><span class="round-wind">東</span></button>
+                    <button id="dice-bit-zero" class="round-label dice-result-button" type="button" aria-label="サイコロの出目に0を入力" aria-describedby="forced-dice-status"><span class="round-number">一</span></button>
                     <button class="round-suffix" type="button" aria-label="局">局</button>
                 </div>
+                <span id="forced-dice-status" class="visually-hidden" role="status"></span>
                 <div class="deposit-display" aria-hidden="true">
                     <span class="settlement-riichi"><span></span></span>
                     <span>× <span class="deposit-count">0</span></span>

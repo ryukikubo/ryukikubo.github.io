@@ -260,7 +260,8 @@ body:has(#header-toggle[aria-expanded="false"]) .ios-blur-fix {
     height: 44px;
 }
 
-.round-suffix {
+.round-suffix,
+.dice-result-button {
     padding: 0;
     border: 0;
     color: inherit;
@@ -269,7 +270,10 @@ body:has(#header-toggle[aria-expanded="false"]) .ios-blur-fix {
     cursor: default;
 }
 
-.round-suffix:focus-visible {
+.dice-result-button { cursor: pointer; }
+
+.round-suffix:focus-visible,
+.dice-result-button:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -2px;
     border-radius: 6px;
