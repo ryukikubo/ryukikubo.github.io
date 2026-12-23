@@ -465,17 +465,6 @@ text {
         drop-shadow(0 9px 12px rgba(0, 0, 0, 0.38));
 }
 
-/* 五度圏の回転 */
-#wheel-layer {
-    transform-origin: 200px 200px;
-    transition: transform 550ms cubic-bezier(.2, .75, .25, 1);
-}
-
-/* 音名ラベルの逆回転 */
-#wheel-layer .wheel-label {
-    transition: transform 550ms cubic-bezier(.2, .75, .25, 1);
-}
-
 /* アニメーション軽減設定 */
 @media (prefers-reduced-motion: reduce) {
     h1 {

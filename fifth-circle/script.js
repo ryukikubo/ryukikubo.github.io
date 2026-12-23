@@ -142,11 +142,10 @@ $(document).ready(function () {
             class: 'wheel-label'
         }, parent).text(value);
 
-        // 文字自身の中心を回転軸にする
-        text.css(
-            'transform-origin',
-            `${p[0]}px ${p[1]}px`
-        );
+        text.attr({
+            'data-center-x': p[0],
+            'data-center-y': p[1]
+        });
 
         rotatingLabels.push(text);
     }
@@ -210,20 +209,15 @@ $(document).ready(function () {
 
         rotation += delta;
 
-        // 五度圏本体を回転
-        wheel.css(
-            'transform',
-            `rotate(${rotation}deg)`
-        );
+        // SVG属性で回転中心を固定し、iOS Safariでの座標ずれを防ぐ
+        wheel.attr('transform', `rotate(${rotation} 200 200)`);
 
         // 文字を逆方向に回転させる
         rotatingLabels.forEach(function (text) {
+            const x = text.attr('data-center-x');
+            const y = text.attr('data-center-y');
 
-            text.css(
-                'transform',
-                `rotate(${-rotation}deg)`
-            );
-
+            text.attr('transform', `rotate(${-rotation} ${x} ${y})`);
         });
 
         // 調名
