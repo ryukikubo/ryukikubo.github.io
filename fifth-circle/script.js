@@ -175,6 +175,46 @@ $(document).ready(function () {
 
     // 現在の回転角度
     let rotation = 0;
+    let renderedRotation = 0;
+    let rotationAnimation = 0;
+
+    function renderRotation(angle) {
+        wheel.attr('transform', `rotate(${angle} 200 200)`);
+
+        rotatingLabels.forEach(function (text) {
+            const x = text.attr('data-center-x');
+            const y = text.attr('data-center-y');
+
+            text.attr('transform', `rotate(${-angle} ${x} ${y})`);
+        });
+    }
+
+    function animateRotation(from, to) {
+        cancelAnimationFrame(rotationAnimation);
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            renderedRotation = to;
+            renderRotation(to);
+            return;
+        }
+
+        const start = performance.now();
+        const duration = 550;
+
+        function frame(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            renderedRotation = from + (to - from) * eased;
+            renderRotation(renderedRotation);
+
+            if (progress < 1) {
+                rotationAnimation = requestAnimationFrame(frame);
+            }
+        }
+
+        rotationAnimation = requestAnimationFrame(frame);
+    }
 
     function updateDiatonicRow(rowId, scale, qualities) {
         const row = document.getElementById(rowId);
@@ -209,16 +249,7 @@ $(document).ready(function () {
 
         rotation += delta;
 
-        // SVG属性で回転中心を固定し、iOS Safariでの座標ずれを防ぐ
-        wheel.attr('transform', `rotate(${rotation} 200 200)`);
-
-        // 文字を逆方向に回転させる
-        rotatingLabels.forEach(function (text) {
-            const x = text.attr('data-center-x');
-            const y = text.attr('data-center-y');
-
-            text.attr('transform', `rotate(${-rotation} ${x} ${y})`);
-        });
+        animateRotation(renderedRotation, rotation);
 
         // 調名
         $('#name').text(
