@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <title>CircleOfFifth</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <div class="ios-blur-fix" aria-hidden="true"></div>
+
+    <div class="content-container">
+        <main class="wrap">
+
+            <h1>Circle Of Fifth</h1>
+
+            <div class="legend">
+                <span>
+                    <i class="dot major-dot"></i>
+                    major
+                </span>
+
+                <span>
+                    <i class="dot minor-dot"></i>
+                    minor
+                </span>
+
+                <span>
+                    <i class="dot diminished-dot"></i>
+                    dim(m-5)
+                </span>
+            </div>
+
+            <div class="wheel">
+                <svg
+                    id="chart"
+                    viewBox="0 0 400 400"
+                    role="group"
+                    aria-label="タップして調を選べる五度圏表"
+                ></svg>
+            </div>
+
+            <section class="detail" aria-live="polite">
+
+                <strong id="name">
+                    C major / A minor
+                </strong>
+
+                <div id="info">
+                    signature：none
+                </div>
+
+                <div id="major-scale">
+                    major：C・D・E・F・G・A・B
+                </div>
+
+								<div id="minor-scale">
+										minor：A・B・C・D・E・F・G
+								</div>
+
+            </section>
+
+						<section class="diatonic-info" aria-label="ダイアトニックコード">
+							<table class="diatonic-table">
+								<tr id="major-diatonic">
+									<td class="diatonic-title major-title" aria-label="major">M</td>
+									<td>ⅠM7</td>
+									<td>ⅱm7</td>
+									<td>ⅲm7</td>
+									<td>ⅣM7</td>
+									<td>Ⅴ7</td>
+									<td>ⅵm7</td>
+									<td>ⅶm7(-5)</td>
+								</tr>
+							</table>
+							<table class="diatonic-table">
+								<tr id="minor-diatonic">
+									<td class="diatonic-title minor-title" aria-label="minor">m</td>
+									<td>ⅰm7</td>
+									<td>ⅱm7(-5)</td>
+									<td>ⅢM7</td>
+									<td>ⅳm7</td>
+									<td>ⅴm7</td>
+									<td>ⅥM7</td>
+									<td>Ⅶ7</td>
+								</tr>
+							</table>
+						</section>
+        </main>
+    </div>
+</body>
+</html>

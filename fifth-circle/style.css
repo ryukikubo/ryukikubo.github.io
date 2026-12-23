@@ -1,0 +1,538 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #030712;
+    --panel: rgba(8, 18, 35, 0.82);
+    --cyan: #31f7ff;
+    --cyan-soft: #0e6877;
+    --pink: #ff3fd8;
+    --purple: #9b68ff;
+    --selection: #ffad4d;
+    --text: #f3fbff;
+    --muted: #91a8ba;
+    --line: rgba(49, 247, 255, 0.24);
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    color: var(--text);
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(20, 48, 78, 0.14), transparent 29rem),
+        radial-gradient(circle at 8% 72%, rgba(111, 31, 95, 0.06), transparent 22rem),
+        linear-gradient(180deg, #03070d 0%, #000205 100%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    background-image:
+        linear-gradient(rgba(49, 247, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(49, 247, 255, 0.09) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.content-container {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+.ios-blur-fix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 11px;
+    z-index: 2147483647;
+    pointer-events: none;
+    background-color: #000;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.wrap {
+    max-width: 700px;
+    margin: auto;
+    padding: 32px 18px 44px;
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(1.8rem, 7vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    color: #eaffff;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 13px var(--cyan),
+        0 0 34px rgba(49, 247, 255, 0.65);
+    animation: rainbow-glow 15s ease-in-out infinite;
+}
+
+@keyframes rainbow-glow {
+    0% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #31f7ff, 0 0 34px rgba(49, 247, 255, 0.65);
+    }
+    16.66% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #657bff, 0 0 34px rgba(101, 123, 255, 0.65);
+    }
+    33.33% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #c76dff, 0 0 34px rgba(199, 109, 255, 0.65);
+    }
+    50% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #ff5d9e, 0 0 34px rgba(255, 93, 158, 0.65);
+    }
+    66.66% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #ffad4d, 0 0 34px rgba(255, 173, 77, 0.65);
+    }
+    83.33% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #8cff7a, 0 0 34px rgba(140, 255, 122, 0.65);
+    }
+    100% {
+        text-shadow: 0 0 5px #fff, 0 0 13px #31f7ff, 0 0 34px rgba(49, 247, 255, 0.65);
+    }
+}
+
+.wheel {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    margin: 20px auto 16px;
+    max-width: 570px;
+    border-radius: 50%;
+    filter:
+        drop-shadow(0 0 16px rgba(124, 221, 255, 0.3))
+        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.42));
+}
+
+.wheel::before,
+.wheel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    inset: 4%;
+}
+
+.wheel::before {
+    z-index: 1;
+    border: 1px solid rgba(230, 254, 255, 0.5);
+    box-shadow:
+        0 0 28px rgba(49, 247, 255, 0.22),
+        inset 0 0 34px rgba(145, 241, 255, 0.1),
+        inset 0 3px 5px rgba(255, 255, 255, 0.36);
+}
+
+.wheel::after {
+    inset: 9%;
+    border: 1px dashed rgba(255, 63, 216, 0.12);
+}
+
+.wheel svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.segment {
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.segment:focus-visible path {
+    stroke: #fff;
+    stroke-width: 2.5;
+    filter: brightness(1.35);
+}
+
+/* 長調 */
+.major {
+    fill: url("#major-glass");
+}
+
+/* 短調 */
+.minor {
+    fill: url("#minor-glass");
+}
+
+/* m♭5 */
+.diminished {
+    fill: url("#diminished-glass");
+}
+
+/* ホバー時 */
+.segment:hover .major,
+.segment:focus-visible .major {
+    filter:
+        brightness(1.18)
+        drop-shadow(0 0 5px rgba(211, 251, 255, 0.75));
+}
+
+.segment:hover .minor,
+.segment:focus-visible .minor {
+    filter:
+        brightness(1.18)
+        drop-shadow(0 0 5px rgba(211, 251, 255, 0.75));
+}
+
+.segment:hover .diminished,
+.segment:focus-visible .diminished {
+    filter:
+        brightness(1.18)
+        drop-shadow(0 0 5px rgba(211, 251, 255, 0.75));
+}
+
+/* SVG文字 */
+text {
+    pointer-events: none;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #f6feff;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    paint-order: stroke fill;
+    stroke: rgba(2, 8, 18, 0.9);
+    stroke-width: 0.6px;
+    stroke-linejoin: round;
+    text-shadow: 0 0 2px currentColor;
+}
+
+.segment text:nth-of-type(1) {
+    fill: #ff7089;
+    text-shadow:
+        0 0 1px #ff7089,
+        0 0 3px rgba(255, 55, 94, 0.7);
+}
+
+.segment text:nth-of-type(2) {
+    fill: #42dcff;
+    text-shadow:
+        0 0 1px #42dcff,
+        0 0 3px rgba(0, 191, 255, 0.7);
+}
+
+.segment text:nth-of-type(3) {
+    fill: #cc8bff;
+    text-shadow:
+        0 0 1px #cc8bff,
+        0 0 3px rgba(168, 74, 255, 0.75);
+}
+
+/* 中央 */
+.center {
+    fill: rgba(3, 11, 24, 0.78);
+    stroke: rgba(170, 251, 255, 0.9);
+    stroke-width: 1.5;
+    filter:
+        drop-shadow(0 0 5px rgba(49, 247, 255, 0.9))
+        drop-shadow(0 4px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* 選択した7コードを囲む枠 */
+.selection-outline {
+    fill: none;
+    stroke: var(--selection);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    pointer-events: none;
+    filter:
+        drop-shadow(0 0 3px var(--selection))
+        drop-shadow(0 0 9px rgba(255, 173, 77, 0.85));
+}
+
+/* 詳細情報 */
+.detail {
+    background:
+        linear-gradient(135deg, rgba(49, 247, 255, 0.08), transparent 45%),
+        linear-gradient(315deg, rgba(255, 63, 216, 0.07), transparent 50%),
+        var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow:
+        0 0 24px rgba(49, 247, 255, 0.08),
+        inset 0 0 24px rgba(49, 247, 255, 0.025);
+    padding: 19px;
+    margin: 18px 0;
+    text-align: center;
+    min-height: 110px;
+    backdrop-filter: blur(14px);
+}
+
+.detail strong {
+    display: block;
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+    color: #fff;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 12px rgba(49, 247, 255, 0.62);
+}
+
+.detail div {
+    margin-top: 9px;
+    color: #c1d8e8;
+    letter-spacing: 0.025em;
+}
+
+/* 凡例 */
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 12px 0 8px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 9px currentColor;
+}
+
+.major-dot {
+    color: #ff536d;
+    background: radial-gradient(circle at 32% 25%, #ff9eae, #ed315b 48%, #780b30);
+    box-shadow:
+        0 0 7px rgba(255, 83, 109, 0.9),
+        inset 2px 2px 2px rgba(255, 255, 255, 0.32);
+}
+
+.minor-dot {
+    color: #3f8cff;
+    background: radial-gradient(circle at 32% 25%, #9bc9ff, #377eea 48%, #0b3a97);
+    box-shadow:
+        0 0 7px rgba(63, 140, 255, 0.9),
+        inset 2px 2px 2px rgba(255, 255, 255, 0.32);
+}
+
+.diminished-dot {
+    color: #bd6dff;
+    background: radial-gradient(circle at 32% 25%, #e2adff, #a342e8 48%, #491071);
+    box-shadow:
+        0 0 8px rgba(189, 109, 255, 1),
+        inset 2px 2px 2px rgba(255, 255, 255, 0.28);
+}
+
+.legend span:nth-child(1) {
+    color: #ff879c;
+}
+
+.legend span:nth-child(2) {
+    color: #75cfff;
+}
+
+.legend span:nth-child(3) {
+    color: #cf91ff;
+    text-shadow: 0 0 8px rgba(189, 109, 255, 0.9);
+}
+
+.diatonic-info {
+    display: grid;
+    gap: 9px;
+}
+
+.diatonic-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #b7c8db;
+    overflow: hidden;
+    border: 1px solid rgba(155, 104, 255, 0.32);
+    border-radius: 0;
+    background: rgba(7, 14, 28, 0.74);
+    box-shadow: 0 0 22px rgba(155, 104, 255, 0.09);
+}
+
+.diatonic-table td {
+    padding: 11px 3px;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+
+.diatonic-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.diatonic-table td:last-child {
+    border-right: 0;
+}
+
+.diatonic-title {
+    width: 2rem;
+    font-size: 1rem;
+    font-weight: 900;
+    text-shadow: 0 0 5px currentColor, 0 0 11px currentColor;
+}
+
+.major-title {
+    color: #ff536d;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0 8%, transparent 8% 52%, rgba(255, 255, 255, 0.06) 52% 57%, transparent 57%),
+        radial-gradient(circle at 35% 20%, rgba(255, 125, 145, 0.42), transparent 58%),
+        linear-gradient(160deg, rgba(255, 42, 84, 0.42), rgba(109, 8, 37, 0.48));
+    box-shadow:
+        inset 2px 0 0 rgba(255, 177, 190, 0.34),
+        inset 0 0 13px rgba(255, 73, 110, 0.25);
+}
+
+.minor-title {
+    color: #3f8cff;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0 8%, transparent 8% 52%, rgba(255, 255, 255, 0.06) 52% 57%, transparent 57%),
+        radial-gradient(circle at 35% 20%, rgba(117, 183, 255, 0.42), transparent 58%),
+        linear-gradient(160deg, rgba(47, 133, 255, 0.42), rgba(9, 43, 113, 0.5));
+    box-shadow:
+        inset 2px 0 0 rgba(167, 211, 255, 0.34),
+        inset 0 0 13px rgba(63, 140, 255, 0.25);
+}
+
+#major-diatonic td:not(.diatonic-title) {
+    color: #ffd3da;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0 10%, transparent 10% 55%, rgba(255, 255, 255, 0.025) 55% 61%, transparent 61%),
+        linear-gradient(160deg, rgba(255, 42, 84, 0.16), rgba(109, 8, 37, 0.25));
+    box-shadow:
+        inset 1px 0 rgba(255, 160, 181, 0.09),
+        inset 0 0 10px rgba(255, 73, 110, 0.08);
+    text-shadow: 0 0 5px rgba(255, 83, 109, 0.5);
+}
+
+#minor-diatonic td:not(.diatonic-title) {
+    color: #d4e7ff;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0 10%, transparent 10% 55%, rgba(255, 255, 255, 0.025) 55% 61%, transparent 61%),
+        linear-gradient(160deg, rgba(47, 133, 255, 0.16), rgba(9, 43, 113, 0.25));
+    box-shadow:
+        inset 1px 0 rgba(145, 198, 255, 0.09),
+        inset 0 0 10px rgba(63, 140, 255, 0.08);
+    text-shadow: 0 0 5px rgba(63, 140, 255, 0.5);
+}
+
+/* 各区画の境界線 */
+.segment path {
+    stroke: rgba(231, 253, 255, 0.52);
+    stroke-width: 1.2;
+    paint-order: stroke fill;
+    filter: saturate(1.35);
+    backdrop-filter: blur(10px);
+    transition: fill 180ms ease, filter 180ms ease, stroke 180ms ease;
+}
+
+#wheel-layer {
+    filter:
+        drop-shadow(0 0 2px rgba(255, 255, 255, 0.65))
+        drop-shadow(0 9px 12px rgba(0, 0, 0, 0.38));
+}
+
+/* 五度圏の回転 */
+#wheel-layer {
+    transform-origin: 200px 200px;
+    transition: transform 550ms cubic-bezier(.2, .75, .25, 1);
+}
+
+/* 音名ラベルの逆回転 */
+#wheel-layer .wheel-label {
+    transition: transform 550ms cubic-bezier(.2, .75, .25, 1);
+}
+
+/* アニメーション軽減設定 */
+@media (prefers-reduced-motion: reduce) {
+    h1 {
+        animation: none;
+    }
+
+    #wheel-layer,
+    #wheel-layer .wheel-label {
+        transition: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .wrap {
+        padding: 24px 10px 34px;
+    }
+
+    .detail {
+        padding: 16px 12px;
+    }
+
+    .wheel {
+        margin-top: 16px;
+    }
+
+    .diatonic-table {
+        font-size: clamp(0.57rem, 2.55vw, 0.72rem);
+    }
+
+    .diatonic-table td {
+        padding: 10px 1px;
+    }
+
+    .diatonic-title {
+        width: 1.7rem;
+        font-size: 0.82rem;
+    }
+}
+
+/* スマートフォン */
+@media (max-width: 370px) {
+    h1 {
+        font-size: 1.55rem;
+        letter-spacing: 0.055em;
+    }
+
+    .legend {
+        gap: 8px 13px;
+        font-size: 0.72rem;
+    }
+
+    .diatonic-table {
+        font-size: 0.54rem;
+    }
+
+    .diatonic-title {
+        width: 1.55rem;
+        font-size: 0.76rem;
+    }
+}
