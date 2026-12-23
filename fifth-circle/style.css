@@ -228,21 +228,21 @@ text {
     text-shadow: 0 0 2px currentColor;
 }
 
-.segment text:nth-of-type(1) {
+#label-layer .major-label {
     fill: #ff7089;
     text-shadow:
         0 0 1px #ff7089,
         0 0 3px rgba(255, 55, 94, 0.7);
 }
 
-.segment text:nth-of-type(2) {
+#label-layer .minor-label {
     fill: #42dcff;
     text-shadow:
         0 0 1px #42dcff,
         0 0 3px rgba(0, 191, 255, 0.7);
 }
 
-.segment text:nth-of-type(3) {
+#label-layer .diminished-label {
     fill: #cc8bff;
     text-shadow:
         0 0 1px #cc8bff,

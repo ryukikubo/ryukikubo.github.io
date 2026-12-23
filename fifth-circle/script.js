@@ -127,11 +127,11 @@ $(document).ready(function () {
     addGlassGradient('minor-glass', '#d9fbff', '#7cc8dc', '#183849');
     addGlassGradient('diminished-glass', '#d9fbff', '#7cc8dc', '#183849');
 
-    // 回転する文字を管理
+    // 文字は回転する図形レイヤーから分離して管理する
     const rotatingLabels = [];
 
     // ラベル配置
-    function label(value, r, angle, size, parent) {
+    function label(value, r, angle, size, kind) {
 
         const p = point(r, angle);
 
@@ -139,15 +139,10 @@ $(document).ready(function () {
             x: p[0],
             y: p[1],
             'font-size': size,
-            class: 'wheel-label'
-        }, parent).text(value);
+            class: `wheel-label ${kind}-label`
+        }, labelLayer).text(value);
 
-        text.attr({
-            'data-center-x': p[0],
-            'data-center-y': p[1]
-        });
-
-        rotatingLabels.push(text);
+        rotatingLabels.push({ text, r, angle });
     }
 
     // 固定する赤枠
@@ -172,6 +167,9 @@ $(document).ready(function () {
     const wheel = make('g', {
         id: 'wheel-layer'
     });
+    const labelLayer = make('g', {
+        id: 'label-layer'
+    });
 
     // 現在の回転角度
     let rotation = 0;
@@ -181,11 +179,13 @@ $(document).ready(function () {
     function renderRotation(angle) {
         wheel.attr('transform', `rotate(${angle} 200 200)`);
 
-        rotatingLabels.forEach(function (text) {
-            const x = text.attr('data-center-x');
-            const y = text.attr('data-center-y');
+        rotatingLabels.forEach(function (label) {
+            const p = point(label.r, label.angle + angle);
 
-            text.attr('transform', `rotate(${-angle} ${x} ${y})`);
+            label.text.attr({
+                x: p[0],
+                y: p[1]
+            });
         });
     }
 
@@ -320,9 +320,9 @@ $(document).ready(function () {
         }, group);
 
         // 音名ラベル
-        label(root(d[0]), 160, i * 30, 19, group);
-        label(root(d[1]), 107, i * 30, 14, group);
-        label(root(d[2]), 56, i * 30, 12, group);
+        label(root(d[0]), 160, i * 30, 19, 'major');
+        label(root(d[1]), 107, i * 30, 14, 'minor');
+        label(root(d[2]), 56, i * 30, 12, 'diminished');
 
         // タップ・クリック
         group.on('click', function () {
